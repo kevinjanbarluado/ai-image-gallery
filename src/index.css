@@ -135,6 +135,8 @@ h1 {
 /* The strip runs edge to edge; the range input on top is invisible apart from its marker. */
 .spectrum {
   position: relative;
+  /* The marker overhangs both ends, which would otherwise make the page scroll sideways. */
+  overflow-x: clip;
   height: clamp(84px, 11vw, 150px);
   margin-top: 1.5rem;
 }
