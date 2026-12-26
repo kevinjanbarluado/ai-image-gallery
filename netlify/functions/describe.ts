@@ -49,6 +49,10 @@ export default async function describe(req: Request, context: Context): Promise<
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return fail(503, 'not_configured');
 
+  // Browsers set this header and pages can't change it, so other sites can't use up our quota.
+  const from = req.headers.get('sec-fetch-site');
+  if (from && from !== 'same-origin') return fail(403, 'cross_site');
+
   const country = context.geo?.country?.code;
   if (process.env.GEMINI_PAID_TIER !== 'true' && (!country || PAID_TIER_ONLY.has(country))) {
     return fail(403, 'region');
