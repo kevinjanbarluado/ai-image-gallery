@@ -46,7 +46,7 @@ export default function App() {
     <>
       <header className="bar">
         <a className="name" href={location.pathname}>
-          AI Image Gallery
+          Spectra
         </a>
         <AddPhotos onAdd={mine.add} />
       </header>
