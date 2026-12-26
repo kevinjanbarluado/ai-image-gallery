@@ -24,8 +24,10 @@ export function useOpenPhoto() {
       flushSync(() => setOpenId(id));
     };
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (document.startViewTransition && !still) document.startViewTransition(change);
-    else change();
+    if (document.startViewTransition && !still) {
+      // Rejects when a quick second tap replaces this animation, which is fine.
+      document.startViewTransition(change).ready.catch(() => {});
+    } else change();
   };
 
   return { openId, lastId, open };

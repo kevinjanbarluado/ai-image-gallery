@@ -1,17 +1,21 @@
-import { useDeferredValue, useState } from 'react';
+import { useDeferredValue, useEffect, useRef, useState, type CSSProperties } from 'react';
 import AddPhotos from './components/AddPhotos.tsx';
+import Backdrop from './components/Backdrop.tsx';
+import Glass from './components/Glass.tsx';
 import PhotoGrid from './components/PhotoGrid.tsx';
 import PhotoView from './components/PhotoView.tsx';
 import Spectrum from './components/Spectrum.tsx';
 import { colorName } from './lib/color.ts';
-import { findPhotos, similarPhotos, spectrum, type Photo } from './lib/photos.ts';
+import { vividColor } from './lib/palette.ts';
+import { findPhotos, fullestMatch, similarPhotos, spectrum, type Photo } from './lib/photos.ts';
 import samples from './samples.json';
 import { useMyPhotos } from './useMyPhotos.ts';
 import { useOpenPhoto } from './useOpenPhoto.ts';
+import { useTone } from './useTone.ts';
 
 function summary(count: number, query: string, color: string | null) {
   const pictures = `${count || 'No'} ${count === 1 ? 'picture' : 'pictures'}`;
-  if (!query.trim() && !color) return `${pictures}. Slide along the colours to narrow them down.`;
+  if (!query.trim() && !color) return `${pictures}. Slide the lens to find a colour.`;
   const about = query.trim() && ` matching “${query.trim()}”`;
   return pictures + about + (color ? ` close to ${colorName(color)}` : '');
 }
@@ -31,6 +35,21 @@ export default function App() {
   const photo = photos.find((p) => p.id === openId);
   const filtered = Boolean(query.trim() || color);
 
+  const heading = useRef<HTMLHeadingElement>(null);
+  const results = useRef<HTMLElement>(null);
+  const [browsing, setBrowsing] = useState(false);
+  const behind = fullestMatch(shown, shownColor) ?? photos[0];
+  const tone = useTone(behind.thumb, heading);
+
+  useEffect(() => {
+    if (!heading.current) return;
+    const observer = new IntersectionObserver(([entry]) => setBrowsing(entry.intersectionRatio < 0.7), {
+      threshold: 0.7,
+    });
+    observer.observe(heading.current);
+    return () => observer.disconnect();
+  }, []);
+
   const showAll = () => {
     setQuery('');
     setColor(null);
@@ -43,48 +62,73 @@ export default function App() {
   };
 
   return (
-    <>
-      <header className="bar">
-        <a className="name" href={location.pathname}>
+    <div className="app" data-ink={tone.ink} style={{ '--veil': tone.veil } as CSSProperties}>
+      <Backdrop photo={behind} soft={browsing} />
+
+      <header className="top">
+        <a className="pill name" href={location.pathname}>
           Spectra
         </a>
-        <AddPhotos onAdd={mine.add} />
+        <button type="button" className="pill behind" onClick={() => open(behind.id)}>
+          {behind.title}
+        </button>
       </header>
 
       <main>
-        <h1>Find a picture by its colour, or by what’s in it</h1>
-        <input
-          type="search"
-          className="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Try boats, autumn or Hiroshige"
-          aria-label="Search pictures"
-        />
-        <Spectrum swatches={swatches} color={color} onPick={setColor} />
-
-        <div className="results">
-          <p role="status">{summary(shown.length, shownQuery, shownColor)}</p>
-          {filtered && (
-            <button type="button" onClick={showAll}>
-              Show all pictures
-            </button>
-          )}
+        <div className="hero">
+          <h1 ref={heading}>Find a picture by its colour, or by what’s in it</h1>
         </div>
-        {mine.notice && (
-          <p className="notice" role="alert">
-            {mine.notice}{' '}
-            <button type="button" onClick={() => mine.setNotice('')}>
-              Dismiss
-            </button>
-          </p>
-        )}
 
-        {shown.length > 0 ? (
+        <Glass className="dock">
+          {mine.notice ? (
+            <p className="notice" role="alert">
+              {mine.notice}{' '}
+              <button type="button" onClick={() => mine.setNotice('')}>
+                Dismiss
+              </button>
+            </p>
+          ) : (
+            shown.length === 0 && (
+              <p className="notice">Try a simpler word, or slide to another colour.</p>
+            )
+          )}
+          <Spectrum
+            swatches={swatches}
+            color={color}
+            restAt={vividColor(behind.palette)}
+            onPick={setColor}
+          />
+          <form
+            className="dock-row"
+            role="search"
+            onSubmit={(e) => {
+              e.preventDefault();
+              results.current?.scrollIntoView();
+            }}
+          >
+            <input
+              type="search"
+              className="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Try boats or autumn"
+              aria-label="Search pictures"
+            />
+            <div className="found">
+              <p role="status">{summary(shown.length, shownQuery, shownColor)}</p>
+              {filtered && (
+                <button type="button" onClick={showAll}>
+                  Show all
+                </button>
+              )}
+            </div>
+            <AddPhotos onAdd={mine.add} />
+          </form>
+        </Glass>
+
+        <section ref={results} className="results" aria-label="Pictures">
           <PhotoGrid photos={shown} movingId={photo ? null : lastId} onOpen={open} />
-        ) : (
-          <p className="empty">Try a simpler word, or slide to another colour.</p>
-        )}
+        </section>
       </main>
 
       <footer>
@@ -118,6 +162,6 @@ export default function App() {
           }}
         />
       )}
-    </>
+    </div>
   );
 }
