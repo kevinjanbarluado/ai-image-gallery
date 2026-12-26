@@ -1,115 +1,73 @@
 # AI Image Gallery
 
-![Main Application View](docs/images/main.png)
+Find a picture by its colour, or by what's in it. Add your own photos and Google Gemini describes them, so you can search those too.
 
-**Other resources:**
-- [image 1](docs/images/image_1.png) 
-- [image 2](docs/images/image_2.png)
+![The gallery, with a strip of every colour in the collection above rows of paintings](docs/home.webp)
 
-**Assessment by:** Kevin Jan Barluado
+Opening a picture fills the page with its main colour:
 
-An intelligent image gallery application that uses AI to analyze and categorize uploaded images. Built with React, Node.js, Supabase, and Google Gemini AI.
+![A painting on a page that matches its main colour, next to its description, tags and palette](docs/picture.webp)
 
-## Prerequisites
+## What it does
 
-- Node.js version: v22.20.0
-- Google Gemini API key
-- Supabase account
+- **Search by colour.** The strip shows every colour in the collection. Slide along it to see the closest pictures.
+- **Search by content.** Words match titles, artists, descriptions and tags.
+- **Describe your photos.** Gemini writes a sentence and a few tags for each photo you add.
+- **No account needed.** Photos you add stay in your browser.
 
-## Quick Setup
+## How it works
 
-1. **Install Dependencies**
-   ```bash
-   cd client && npm install
-   cd ../server && npm install
-   ```
+```mermaid
+flowchart LR
+  photo[Your photo] --> resize[Resize and read colours]
+  subgraph Browser
+    resize --> store[(IndexedDB)]
+    store --> search[Search by word or colour]
+  end
+  resize -->|small JPEG, only if you agree| fn[Netlify Function]
+  fn --> gemini[Gemini]
+  gemini -->|description and tags| store
+```
 
-2. **Setup Supabase**
-   - Create a new Supabase project
-   - Run `server/database/schema.sql` in Supabase SQL Editor
-   - Get your Supabase URL and anon key from Project Settings > API
-   - Configure redirect URL: Go to Authentication > URL Configuration and add `http://localhost:5173` to Site URL and Redirect URLs
+A few decisions worth explaining:
 
-3. **Environment Configuration**
-   - Copy `.env.sample` to `.env` in both `client/` and `server/` directories
-   - Fill in your environment variables:
-   
-   **Server (.env):**
-   ```
-   # Server Configuration
-   PORT=3000
-   NODE_ENV=development
-   
-   # Supabase Configuration
-   SUPABASE_URL=your_supabase_url_here
-   SUPABASE_ANON_KEY=your_supabase_anon_key_here
-   SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key_here
-   
-   # Google Gemini API
-   GEMINI_API_KEY=your_gemini_api_key_here
-   
-   # Upload Configuration
-   MAX_FILE_SIZE=10485760
-   ALLOWED_FORMATS=image/jpeg,image/png
-   ```
-   
-   **Client (.env):**
-   ```
-   VITE_SUPABASE_URL=your_supabase_url
-   VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-   VITE_API_URL=http://localhost:3000/api
-   ```
+- **Colours are measured, not guessed.** [`palette.ts`](src/lib/palette.ts) counts pixels and compares them in OKLab, a colour space where distance matches what people see. Asking a language model for hex codes gives plausible but wrong answers.
+- **The API key stays on the server.** The browser only talks to [`describe.ts`](netlify/functions/describe.ts), which checks the file, limits each visitor to 12 requests a minute and stores nothing.
+- **Visitors choose whether to use AI.** On Gemini's free tier, Google may keep photos and have people review them, so the app asks first. Resizing a photo also removes its location data.
+- **Everything works without AI.** With no API key, or if Gemini is down, colour search and the sample gallery still work.
 
-4. **Run the Application**
-   ```bash
-   # Terminal 1 - Backend
-   cd server && npm run dev
-   
-   # Terminal 2 - Frontend
-   cd client && npm run dev
-   ```
+## Run it
 
-5. **Access the Application**
-   - Frontend: http://localhost:5173
-   - Backend API: http://localhost:3000/api
+You need Node.js 22.18 or newer.
 
-## Features
+```bash
+npm install
+npm run dev
+```
 
-- Upload multiple images with drag & drop
-- AI-powered image analysis using Google Gemini
-- Search by tags, colors, and descriptions
-- Find similar images
-- Responsive gallery with pagination
-- User authentication with Supabase
+This runs everything except AI descriptions. To include those, copy `.env.example` to `.env`, add a [Gemini API key](https://aistudio.google.com/apikey) and run the site through Netlify's CLI:
 
-## AI Service Details
+```bash
+npx netlify-cli dev
+```
 
-This project uses **Google Gemini 1.5 Flash** for image analysis:
-- Free tier: 15 requests/minute, 1500 requests/day
-- Generates tags, descriptions, and extracts colors
-- Cost-effective: $0.075 per 1000 images after free tier
+| Command | What it does |
+| --- | --- |
+| `npm test` | Runs the unit tests |
+| `npm run lint` | Checks the code style |
+| `npm run build` | Checks types and builds the site into `dist` |
+| `npm run samples` | Rebuilds the sample gallery from `scripts/samples.json` |
 
-The AI processes images in the background and extracts:
-- 5-10 relevant tags
-- Natural language descriptions
-- Dominant colors for filtering
+## Put it online
 
-📋 **For detailed AI service comparison and evaluation process, see:** [`docs/AI_SERVICE_COMPARISON.md`](docs/AI_SERVICE_COMPARISON.md)
+1. In Netlify, choose **Add new project**, then **Import an existing project**, and pick this repository. The settings come from `netlify.toml`.
+2. Under **Project configuration → Environment variables**, add `GEMINI_API_KEY`.
+3. Deploy again so it picks up the key.
 
-## Limitations / To Do
+Google doesn't allow the free tier to serve visitors in the EEA, Switzerland or the UK, so descriptions are switched off there. If your key has billing enabled, set `GEMINI_PAID_TIER` to `true` to switch them on.
 
-- **Dockerization:** Container setup for easy deployment
-- **Testing:** Unit tests, integration tests, E2E tests
-- **Error Handling:** More comprehensive error handling and user feedback
-- **Image Optimization:** WebP conversion, lazy loading
-- **Offline Support:** PWA features for offline image viewing
-- **Admin Panel:** User management and analytics dashboard
+## Built with
 
-## Tech Stack
+React, TypeScript, Vite, Netlify Functions, the Google Gen AI SDK, IndexedDB and Vitest.
 
-- **Frontend:** React, TypeScript, Vite, Tailwind CSS
-- **Backend:** Node.js, Express, TypeScript
-- **Database:** Supabase (PostgreSQL)
-- **AI Service:** Google Gemini 1.5 Flash
-- **Authentication:** Supabase Auth
-- **File Storage:** Supabase Storage
+The sample pictures are public-domain (CC0) works from the [Cleveland Museum of Art](https://www.clevelandart.org/open-access). Their descriptions were written with Claude and are stored in the repository.
