@@ -1,36 +1,77 @@
 [
   {
+    "id": "art-141639",
+    "title": "Twilight in the Wilderness",
+    "credit": "Frederic Edwin Church, 1860",
+    "link": "https://clevelandart.org/art/1965.233",
+    "src": "/samples/141639.webp",
+    "thumb": "/samples/141639-small.webp",
+    "width": 1920,
+    "height": 1199,
+    "palette": [
+      {
+        "hex": "#37251b",
+        "share": 0.797
+      },
+      {
+        "hex": "#662619",
+        "share": 0.102
+      },
+      {
+        "hex": "#c6b95a",
+        "share": 0.033
+      },
+      {
+        "hex": "#265a67",
+        "share": 0.026
+      },
+      {
+        "hex": "#b8673b",
+        "share": 0.022
+      },
+      {
+        "hex": "#8a8858",
+        "share": 0.02
+      }
+    ],
+    "description": "Blazing red clouds stretch over a still lake and dark, wooded hills at dusk.",
+    "tags": [
+      "sunset",
+      "lake",
+      "clouds",
+      "wilderness",
+      "trees",
+      "landscape"
+    ]
+  },
+  {
     "id": "art-142659",
     "title": "The Cliffs at Beg-ar-Fry",
     "credit": "Maxime Maufra, 1895",
     "link": "https://clevelandart.org/art/1966.382",
     "src": "/samples/142659.webp",
     "thumb": "/samples/142659-small.webp",
-    "width": 1099,
-    "height": 893,
+    "width": 1920,
+    "height": 1560,
     "palette": [
       {
-        "hex": "#67959a",
-        "share": 0.238
+        "hex": "#99a9a7",
+        "share": 0.26
       },
       {
-        "hex": "#b8c4ab",
-        "share": 0.212
+        "hex": "#27454a",
+        "share": 0.244
       },
       {
-        "hex": "#184648",
+        "hex": "#457b88",
+        "share": 0.22
+      },
+      {
+        "hex": "#655947",
         "share": 0.146
       },
       {
-        "hex": "#282727",
-        "share": 0.14
-      },
-      {
-        "hex": "#675848",
-        "share": 0.135
-      },
-      {
-        "hex": "#687726",
+        "hex": "#687826",
         "share": 0.13
       }
     ],
@@ -45,83 +86,38 @@
     ]
   },
   {
-    "id": "art-141639",
-    "title": "Twilight in the Wilderness",
-    "credit": "Frederic Edwin Church, 1860",
-    "link": "https://clevelandart.org/art/1965.233",
-    "src": "/samples/141639.webp",
-    "thumb": "/samples/141639-small.webp",
-    "width": 900,
-    "height": 562,
-    "palette": [
-      {
-        "hex": "#37251a",
-        "share": 0.785
-      },
-      {
-        "hex": "#662618",
-        "share": 0.1
-      },
-      {
-        "hex": "#c6b95a",
-        "share": 0.04
-      },
-      {
-        "hex": "#265a67",
-        "share": 0.029
-      },
-      {
-        "hex": "#856846",
-        "share": 0.028
-      },
-      {
-        "hex": "#b8673b",
-        "share": 0.019
-      }
-    ],
-    "description": "Blazing red clouds stretch over a still lake and dark, wooded hills at dusk.",
-    "tags": [
-      "sunset",
-      "lake",
-      "clouds",
-      "wilderness",
-      "trees",
-      "landscape"
-    ]
-  },
-  {
     "id": "art-115067",
     "title": "Vase of Flowers",
     "credit": "Odilon Redon, c. 1905",
     "link": "https://clevelandart.org/art/1935.233",
     "src": "/samples/115067.webp",
     "thumb": "/samples/115067-small.webp",
-    "width": 657,
-    "height": 893,
+    "width": 1176,
+    "height": 1600,
     "palette": [
       {
         "hex": "#a66749",
-        "share": 0.594
+        "share": 0.651
       },
       {
         "hex": "#762809",
-        "share": 0.129
+        "share": 0.131
       },
       {
-        "hex": "#b7ab85",
-        "share": 0.084
+        "hex": "#b7aa84",
+        "share": 0.081
       },
       {
-        "hex": "#aa853a",
-        "share": 0.075
-      },
-      {
-        "hex": "#293849",
-        "share": 0.072
+        "hex": "#283749",
+        "share": 0.081
       },
       {
         "hex": "#033824",
-        "share": 0.046
+        "share": 0.045
+      },
+      {
+        "hex": "#b89648",
+        "share": 0.012
       }
     ],
     "description": "Red, white and blue flowers fill a pale vase against a glowing orange wall.",
@@ -139,24 +135,24 @@
     "link": "https://clevelandart.org/art/2023.122",
     "src": "/samples/543981.webp",
     "thumb": "/samples/543981-small.webp",
-    "width": 900,
-    "height": 717,
+    "width": 1920,
+    "height": 1529,
     "palette": [
       {
-        "hex": "#38544a",
-        "share": 0.369
+        "hex": "#775737",
+        "share": 0.37
       },
       {
-        "hex": "#775737",
-        "share": 0.343
+        "hex": "#38544a",
+        "share": 0.341
       },
       {
         "hex": "#8a8568",
         "share": 0.162
       },
       {
-        "hex": "#2a2825",
-        "share": 0.126
+        "hex": "#2b2825",
+        "share": 0.127
       }
     ],
     "description": "Four people play cards beside a fireplace in a teal room hung with gold-framed paintings.",
@@ -176,27 +172,23 @@
     "link": "https://clevelandart.org/art/1924.967",
     "src": "/samples/106962.webp",
     "thumb": "/samples/106962-small.webp",
-    "width": 900,
-    "height": 445,
+    "width": 1920,
+    "height": 949,
     "palette": [
       {
-        "hex": "#c5b69a",
-        "share": 0.329
+        "hex": "#859d94",
+        "share": 0.35
       },
       {
-        "hex": "#859d94",
-        "share": 0.329
+        "hex": "#c5b69a",
+        "share": 0.328
       },
       {
         "hex": "#494a43",
-        "share": 0.299
+        "share": 0.309
       },
       {
-        "hex": "#3b6573",
-        "share": 0.031
-      },
-      {
-        "hex": "#183547",
+        "hex": "#0a2639",
         "share": 0.013
       }
     ],
@@ -217,28 +209,28 @@
     "link": "https://clevelandart.org/art/1956.578",
     "src": "/samples/134072.webp",
     "thumb": "/samples/134072-small.webp",
-    "width": 1179,
-    "height": 893,
+    "width": 1920,
+    "height": 1455,
     "palette": [
       {
         "hex": "#373419",
-        "share": 0.563
+        "share": 0.566
       },
       {
-        "hex": "#876838",
-        "share": 0.211
-      },
-      {
-        "hex": "#77846b",
-        "share": 0.097
+        "hex": "#876738",
+        "share": 0.245
       },
       {
         "hex": "#c7b987",
         "share": 0.081
       },
       {
-        "hex": "#874829",
-        "share": 0.047
+        "hex": "#475848",
+        "share": 0.058
+      },
+      {
+        "hex": "#77846b",
+        "share": 0.05
       }
     ],
     "description": "Tall orange and red trees stand at the edge of a dark green meadow under broken cloud.",
@@ -257,32 +249,32 @@
     "link": "https://clevelandart.org/art/2018.133",
     "src": "/samples/314438.webp",
     "thumb": "/samples/314438-small.webp",
-    "width": 900,
-    "height": 774,
+    "width": 1861,
+    "height": 1600,
     "palette": [
       {
-        "hex": "#e4d5c6",
-        "share": 0.423
+        "hex": "#e4d6c6",
+        "share": 0.427
       },
       {
         "hex": "#d24434",
         "share": 0.175
       },
       {
-        "hex": "#c98678",
-        "share": 0.129
+        "hex": "#ca8886",
+        "share": 0.127
       },
       {
-        "hex": "#86453a",
-        "share": 0.123
+        "hex": "#85453a",
+        "share": 0.12
       },
       {
-        "hex": "#758664",
-        "share": 0.086
+        "hex": "#748564",
+        "share": 0.091
       },
       {
-        "hex": "#eaba46",
-        "share": 0.065
+        "hex": "#e8b43b",
+        "share": 0.059
       }
     ],
     "description": "A blue-skinned Krishna reads a letter from a visitor in a red palace room above a river of fish.",
@@ -302,20 +294,20 @@
     "link": "https://clevelandart.org/art/1915.723",
     "src": "/samples/173658.webp",
     "thumb": "/samples/173658-small.webp",
-    "width": 1204,
-    "height": 893,
+    "width": 1920,
+    "height": 1424,
     "palette": [
       {
         "hex": "#3b3324",
-        "share": 0.711
+        "share": 0.71
       },
       {
-        "hex": "#7b7667",
-        "share": 0.194
+        "hex": "#7a7667",
+        "share": 0.224
       },
       {
-        "hex": "#785728",
-        "share": 0.094
+        "hex": "#684927",
+        "share": 0.066
       }
     ],
     "description": "Peaches, plums, grapes and a cut apple sit beside a decanter and a glass of white wine.",
@@ -334,27 +326,27 @@
     "link": "https://clevelandart.org/art/1940.989",
     "src": "/samples/120228.webp",
     "thumb": "/samples/120228-small.webp",
-    "width": 900,
-    "height": 440,
+    "width": 1920,
+    "height": 940,
     "palette": [
       {
         "hex": "#c9b69a",
-        "share": 0.551
+        "share": 0.548
       },
       {
         "hex": "#787668",
-        "share": 0.368
+        "share": 0.366
       },
       {
-        "hex": "#e9e4d6",
-        "share": 0.037
+        "hex": "#eae3d7",
+        "share": 0.035
       },
       {
-        "hex": "#393b35",
-        "share": 0.027
+        "hex": "#383b35",
+        "share": 0.034
       },
       {
-        "hex": "#b7755a",
+        "hex": "#b8755a",
         "share": 0.017
       }
     ],
@@ -375,32 +367,32 @@
     "link": "https://clevelandart.org/art/1950.582",
     "src": "/samples/127953.webp",
     "thumb": "/samples/127953-small.webp",
-    "width": 725,
-    "height": 900,
+    "width": 1288,
+    "height": 1600,
     "palette": [
       {
-        "hex": "#666857",
-        "share": 0.595
+        "hex": "#676857",
+        "share": 0.638
       },
       {
-        "hex": "#b6bbb6",
-        "share": 0.215
+        "hex": "#b7bbb6",
+        "share": 0.161
       },
       {
-        "hex": "#945a46",
-        "share": 0.093
+        "hex": "#955a45",
+        "share": 0.086
       },
       {
         "hex": "#88a6b9",
-        "share": 0.065
+        "share": 0.071
+      },
+      {
+        "hex": "#779778",
+        "share": 0.033
       },
       {
         "hex": "#a88667",
-        "share": 0.017
-      },
-      {
-        "hex": "#689877",
-        "share": 0.014
+        "share": 0.012
       }
     ],
     "description": "A wheelbarrow of cabbages rests in a lush green garden beneath a cloudy blue sky.",
@@ -419,32 +411,28 @@
     "link": "https://clevelandart.org/art/1960.108",
     "src": "/samples/136207.webp",
     "thumb": "/samples/136207-small.webp",
-    "width": 747,
-    "height": 893,
+    "width": 1339,
+    "height": 1600,
     "palette": [
       {
-        "hex": "#18120c",
-        "share": 0.575
+        "hex": "#18120d",
+        "share": 0.533
       },
       {
-        "hex": "#474647",
-        "share": 0.178
+        "hex": "#463b26",
+        "share": 0.201
       },
       {
-        "hex": "#8b8b87",
-        "share": 0.147
+        "hex": "#8b8a87",
+        "share": 0.168
       },
       {
-        "hex": "#581917",
-        "share": 0.045
+        "hex": "#863827",
+        "share": 0.062
       },
       {
         "hex": "#a96847",
-        "share": 0.033
-      },
-      {
-        "hex": "#873927",
-        "share": 0.022
+        "share": 0.034
       }
     ],
     "description": "Striped tulips, roses and an iris crowd a small glass on a stone ledge with a snail.",
@@ -463,32 +451,28 @@
     "link": "https://clevelandart.org/art/1985.315",
     "src": "/samples/152493.webp",
     "thumb": "/samples/152493-small.webp",
-    "width": 900,
-    "height": 592,
+    "width": 1920,
+    "height": 1262,
     "palette": [
       {
-        "hex": "#958a7b",
-        "share": 0.361
-      },
-      {
         "hex": "#e7d6bb",
-        "share": 0.317
+        "share": 0.319
       },
       {
-        "hex": "#56564c",
-        "share": 0.192
+        "hex": "#a59988",
+        "share": 0.297
+      },
+      {
+        "hex": "#67675a",
+        "share": 0.262
       },
       {
         "hex": "#2a3857",
-        "share": 0.055
+        "share": 0.077
       },
       {
-        "hex": "#d6956a",
-        "share": 0.045
-      },
-      {
-        "hex": "#657c89",
-        "share": 0.03
+        "hex": "#d6946a",
+        "share": 0.046
       }
     ],
     "description": "People wade through blue shallows to collect shellfish near thatched houses and pine trees.",
@@ -508,24 +492,20 @@
     "link": "https://clevelandart.org/art/1978.74",
     "src": "/samples/149422.webp",
     "thumb": "/samples/149422-small.webp",
-    "width": 1263,
-    "height": 834,
+    "width": 1920,
+    "height": 1268,
     "palette": [
       {
         "hex": "#484639",
-        "share": 0.697
+        "share": 0.698
       },
       {
-        "hex": "#875808",
-        "share": 0.227
+        "hex": "#885806",
+        "share": 0.275
       },
       {
-        "hex": "#c49539",
-        "share": 0.05
-      },
-      {
-        "hex": "#5c5413",
-        "share": 0.026
+        "hex": "#5b5413",
+        "share": 0.027
       }
     ],
     "description": "Farm workers cut a golden wheat field as heavy storm clouds build behind them.",
@@ -545,32 +525,32 @@
     "link": "https://clevelandart.org/art/2018.161",
     "src": "/samples/314466.webp",
     "thumb": "/samples/314466-small.webp",
-    "width": 678,
-    "height": 900,
+    "width": 1205,
+    "height": 1600,
     "palette": [
       {
-        "hex": "#979679",
-        "share": 0.386
+        "hex": "#97967a",
+        "share": 0.408
       },
       {
-        "hex": "#676848",
-        "share": 0.24
+        "hex": "#676748",
+        "share": 0.221
       },
       {
-        "hex": "#95372c",
-        "share": 0.168
-      },
-      {
-        "hex": "#b7867a",
-        "share": 0.096
+        "hex": "#95372d",
+        "share": 0.187
       },
       {
         "hex": "#dcd3c7",
-        "share": 0.08
+        "share": 0.086
       },
       {
-        "hex": "#b8862a",
-        "share": 0.03
+        "hex": "#a6776a",
+        "share": 0.069
+      },
+      {
+        "hex": "#c79626",
+        "share": 0.029
       }
     ],
     "description": "A tall cone of pink, yellow and red blossoms rises from the grass on a soft green ground.",
@@ -588,27 +568,27 @@
     "link": "https://clevelandart.org/art/1992.73",
     "src": "/samples/156858.webp",
     "thumb": "/samples/156858-small.webp",
-    "width": 612,
-    "height": 900,
+    "width": 1088,
+    "height": 1600,
     "palette": [
       {
-        "hex": "#595649",
-        "share": 0.567
+        "hex": "#595549",
+        "share": 0.572
       },
       {
         "hex": "#a48b6a",
-        "share": 0.197
+        "share": 0.203
       },
       {
         "hex": "#293539",
-        "share": 0.155
+        "share": 0.145
       },
       {
         "hex": "#ccc7bc",
         "share": 0.068
       },
       {
-        "hex": "#88432c",
+        "hex": "#89432d",
         "share": 0.013
       }
     ],
@@ -629,20 +609,20 @@
     "link": "https://clevelandart.org/art/1915.721",
     "src": "/samples/173169.webp",
     "thumb": "/samples/173169-small.webp",
-    "width": 607,
-    "height": 893,
+    "width": 1088,
+    "height": 1600,
     "palette": [
       {
         "hex": "#26261c",
-        "share": 0.537
+        "share": 0.539
       },
       {
         "hex": "#696957",
-        "share": 0.311
+        "share": 0.309
       },
       {
-        "hex": "#b69a66",
-        "share": 0.152
+        "hex": "#b69a67",
+        "share": 0.153
       }
     ],
     "description": "A barefoot farm worker stretches in a field as the sun goes down behind her.",
@@ -661,20 +641,20 @@
     "link": "https://clevelandart.org/art/2025.60",
     "src": "/samples/679088.webp",
     "thumb": "/samples/679088-small.webp",
-    "width": 553,
-    "height": 900,
+    "width": 984,
+    "height": 1600,
     "palette": [
       {
         "hex": "#e5d9c3",
-        "share": 0.766
+        "share": 0.765
       },
       {
-        "hex": "#96886a",
-        "share": 0.169
+        "hex": "#968869",
+        "share": 0.157
       },
       {
-        "hex": "#597886",
-        "share": 0.066
+        "hex": "#5a7886",
+        "share": 0.078
       }
     ],
     "description": "A blue bird perches on a flowering crabapple branch above a spotted cat among blue rocks.",
@@ -693,8 +673,8 @@
     "link": "https://clevelandart.org/art/1917.1335",
     "src": "/samples/93014.webp",
     "thumb": "/samples/93014-small.webp",
-    "width": 1263,
-    "height": 775,
+    "width": 1920,
+    "height": 1178,
     "palette": [
       {
         "hex": "#382616",
@@ -709,12 +689,12 @@
         "share": 0.12
       },
       {
-        "hex": "#d8b8a5",
+        "hex": "#d8b7a5",
         "share": 0.105
       },
       {
-        "hex": "#764716",
-        "share": 0.035
+        "hex": "#77460a",
+        "share": 0.033
       }
     ],
     "description": "Sunlight breaks through storm clouds onto a mountain ringed by bright autumn forest.",
@@ -734,20 +714,24 @@
     "link": "https://clevelandart.org/art/1916.944",
     "src": "/samples/97315.webp",
     "thumb": "/samples/97315-small.webp",
-    "width": 900,
-    "height": 610,
+    "width": 1920,
+    "height": 1301,
     "palette": [
       {
         "hex": "#baa78d",
-        "share": 0.706
+        "share": 0.703
       },
       {
         "hex": "#576a66",
-        "share": 0.207
+        "share": 0.15
       },
       {
         "hex": "#795745",
-        "share": 0.087
+        "share": 0.088
+      },
+      {
+        "hex": "#343c36",
+        "share": 0.059
       }
     ],
     "description": "Divers surface beside long red boats in rippling blue water near a rocky shore.",
@@ -767,24 +751,24 @@
     "link": "https://clevelandart.org/art/1953.155",
     "src": "/samples/130391.webp",
     "thumb": "/samples/130391-small.webp",
-    "width": 685,
-    "height": 900,
+    "width": 1218,
+    "height": 1600,
     "palette": [
       {
         "hex": "#2a2417",
-        "share": 0.672
+        "share": 0.677
       },
       {
         "hex": "#56473a",
-        "share": 0.226
+        "share": 0.244
       },
       {
-        "hex": "#978a86",
-        "share": 0.055
+        "hex": "#978a87",
+        "share": 0.057
       },
       {
-        "hex": "#56251b",
-        "share": 0.047
+        "hex": "#56261c",
+        "share": 0.021
       }
     ],
     "description": "White peonies, lilac and red blossoms spill across a dark table.",
@@ -802,32 +786,32 @@
     "link": "https://clevelandart.org/art/1990.39",
     "src": "/samples/155591.webp",
     "thumb": "/samples/155591-small.webp",
-    "width": 571,
-    "height": 900,
+    "width": 1015,
+    "height": 1600,
     "palette": [
       {
-        "hex": "#837945",
-        "share": 0.31
+        "hex": "#5a5738",
+        "share": 0.218
       },
       {
-        "hex": "#9a8878",
-        "share": 0.201
-      },
-      {
-        "hex": "#b5544c",
-        "share": 0.18
+        "hex": "#837a45",
+        "share": 0.217
       },
       {
         "hex": "#cab9a5",
         "share": 0.178
       },
       {
-        "hex": "#3a3a35",
-        "share": 0.091
+        "hex": "#b5544c",
+        "share": 0.175
       },
       {
-        "hex": "#b87737",
-        "share": 0.04
+        "hex": "#998878",
+        "share": 0.172
+      },
+      {
+        "hex": "#b87837",
+        "share": 0.041
       }
     ],
     "description": "Two women talk on a patterned terrace beside a white pavilion with a pink roof.",
@@ -846,24 +830,24 @@
     "link": "https://clevelandart.org/art/1948.156.11",
     "src": "/samples/125920.webp",
     "thumb": "/samples/125920-small.webp",
-    "width": 1180,
-    "height": 893,
+    "width": 1920,
+    "height": 1454,
     "palette": [
       {
-        "hex": "#5c4438",
-        "share": 0.377
+        "hex": "#644a3c",
+        "share": 0.591
       },
       {
-        "hex": "#9b8369",
-        "share": 0.306
+        "hex": "#e6ddd6",
+        "share": 0.307
       },
       {
-        "hex": "#e7ded6",
-        "share": 0.299
+        "hex": "#a58c76",
+        "share": 0.078
       },
       {
         "hex": "#ecd589",
-        "share": 0.017
+        "share": 0.024
       }
     ],
     "description": "Yellow light from shop windows reflects on a wet street crowded with dark carriages.",
@@ -882,24 +866,20 @@
     "link": "https://clevelandart.org/art/1967.21",
     "src": "/samples/143272.webp",
     "thumb": "/samples/143272-small.webp",
-    "width": 1235,
-    "height": 893,
+    "width": 1920,
+    "height": 1389,
     "palette": [
       {
         "hex": "#c9c8a5",
-        "share": 0.717
+        "share": 0.716
       },
       {
         "hex": "#767a57",
-        "share": 0.246
+        "share": 0.238
       },
       {
-        "hex": "#060800",
-        "share": 0.02
-      },
-      {
-        "hex": "#3a341c",
-        "share": 0.017
+        "hex": "#292615",
+        "share": 0.046
       }
     ],
     "description": "A pale green sea meets a hazy sky, with faint ships along the horizon.",
@@ -918,28 +898,28 @@
     "link": "https://clevelandart.org/art/1982.246",
     "src": "/samples/150840.webp",
     "thumb": "/samples/150840-small.webp",
-    "width": 750,
-    "height": 893,
+    "width": 1344,
+    "height": 1600,
     "palette": [
       {
-        "hex": "#1b1712",
-        "share": 0.855
+        "hex": "#1c1712",
+        "share": 0.854
       },
       {
         "hex": "#575748",
-        "share": 0.061
+        "share": 0.06
       },
       {
-        "hex": "#98565a",
-        "share": 0.042
+        "hex": "#99565a",
+        "share": 0.044
       },
       {
         "hex": "#aa8788",
         "share": 0.025
       },
       {
-        "hex": "#571608",
-        "share": 0.017
+        "hex": "#571508",
+        "share": 0.016
       }
     ],
     "description": "A large pink rose and a white daffodil lean out of a round glass vase in the dark.",

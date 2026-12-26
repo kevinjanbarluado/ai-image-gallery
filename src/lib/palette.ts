@@ -76,6 +76,10 @@ export function extractPalette(pixels: ArrayLike<number>): Swatch[] {
 }
 
 /** The colour that best stands for the whole picture. */
+/** The most colourful of a photo's main colours, for when the biggest one is nearly grey. */
+export const vividColor = (palette: Swatch[]) =>
+  palette.toSorted((x, y) => chroma(hexToLab(y.hex)) - chroma(hexToLab(x.hex)))[0]?.hex;
+
 export const leadColor = (palette: Swatch[]) =>
   palette.reduce(
     (best, s) => {

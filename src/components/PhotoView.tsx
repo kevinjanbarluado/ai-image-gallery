@@ -2,6 +2,7 @@ import { useEffect, useRef, type CSSProperties } from 'react';
 import { colorName, inkOn } from '../lib/color.ts';
 import { leadColor } from '../lib/palette.ts';
 import type { Photo } from '../lib/photos.ts';
+import Glass from './Glass.tsx';
 
 interface Props {
   photo: Photo;
@@ -29,13 +30,14 @@ export default function PhotoView(props: Props) {
   }, [photo.id]);
 
   const ground = leadColor(photo.palette);
-  const style = { '--ground': ground, '--ink': inkOn(ground) } as CSSProperties;
+  const ink = inkOn(ground) === '#ffffff' ? 'light' : 'dark';
 
   return (
     <dialog
       ref={dialog}
       className="view"
-      style={style}
+      data-ink={ink}
+      style={{ '--ground': ground } as CSSProperties}
       aria-labelledby="photo-title"
       onCancel={(e) => {
         e.preventDefault();
@@ -46,103 +48,103 @@ export default function PhotoView(props: Props) {
         if (e.key === 'ArrowLeft') onStep(-1);
       }}
     >
+      <img className="view-ground" src={photo.thumb} alt="" />
+
       <nav className="view-nav">
-        <button type="button" onClick={() => onOpen(null)}>
+        <button type="button" className="pill" onClick={() => onOpen(null)}>
           Back to gallery
         </button>
         <span>
-          <button type="button" onClick={() => onStep(-1)}>
+          <button type="button" className="pill" onClick={() => onStep(-1)}>
             Previous
           </button>
-          <button type="button" onClick={() => onStep(1)}>
+          <button type="button" className="pill" onClick={() => onStep(1)}>
             Next
           </button>
         </span>
       </nav>
 
-      <div className="view-body">
-        <img
-          className="view-photo"
-          src={photo.src}
-          alt={photo.description || photo.title}
-          width={photo.width}
-          height={photo.height}
-        />
+      <img
+        className="view-photo"
+        src={photo.src}
+        alt={photo.description || photo.title}
+        width={photo.width}
+        height={photo.height}
+      />
 
-        <div className="view-text">
-          <h2 id="photo-title">{photo.title}</h2>
-          {photo.credit && (
-            <p>
-              <a href={photo.link} target="_blank" rel="noreferrer">
-                {photo.credit}
-              </a>
-            </p>
-          )}
+      <Glass className="view-text thick">
+        <h2 id="photo-title">{photo.title}</h2>
+        {photo.credit && (
+          <p>
+            <a href={photo.link} target="_blank" rel="noreferrer">
+              {photo.credit}
+            </a>
+          </p>
+        )}
 
-          {photo.status === 'waiting' ? (
-            <p className="view-description" role="status">
-              Describing this photo…
-            </p>
-          ) : photo.description ? (
-            <p className="view-description">{photo.description}</p>
-          ) : (
-            <p>
-              No description yet. Google Gemini can write one from a small copy of this photo.{' '}
-              <button type="button" onClick={() => onDescribe(photo.id)}>
-                Describe it
-              </button>
-            </p>
-          )}
+        {photo.status === 'waiting' ? (
+          <p className="view-description" role="status">
+            Describing this photo…
+          </p>
+        ) : photo.description ? (
+          <p className="view-description">{photo.description}</p>
+        ) : (
+          <p>
+            No description yet. Google Gemini can write one from a small copy of this photo.{' '}
+            <button type="button" onClick={() => onDescribe(photo.id)}>
+              Describe it
+            </button>
+          </p>
+        )}
 
-          {photo.tags.length > 0 && (
-            <ul className="tags" aria-label="Tags">
-              {photo.tags.map((tag) => (
-                <li key={tag}>
-                  <button type="button" onClick={() => onTag(tag)}>
-                    {tag}
+        {photo.tags.length > 0 && (
+          <ul className="tags" aria-label="Tags">
+            {photo.tags.map((tag) => (
+              <li key={tag}>
+                <button type="button" onClick={() => onTag(tag)}>
+                  {tag}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="palette" role="group" aria-label="Find pictures with these colours">
+          {photo.palette.map((s) => (
+            <button
+              key={s.hex}
+              type="button"
+              title={`Find ${colorName(s.hex)} pictures`}
+              aria-label={`Find ${colorName(s.hex)} pictures`}
+              style={{ background: s.hex, flexGrow: Math.max(0.08, s.share) }}
+              onClick={() => onColor(s.hex)}
+            />
+          ))}
+        </div>
+
+        {similar.length > 0 && (
+          <>
+            <h3>Similar pictures</h3>
+            <ul className="similar">
+              {similar.map((p) => (
+                <li key={p.id} style={{ flexGrow: p.width / p.height }}>
+                  <button type="button" onClick={() => onOpen(p.id)}>
+                    <img src={p.thumb} alt={p.title} />
                   </button>
                 </li>
               ))}
             </ul>
-          )}
+          </>
+        )}
 
-          <div className="palette" role="group" aria-label="Find pictures with these colours">
-            {photo.palette.map((s) => (
-              <button
-                key={s.hex}
-                type="button"
-                title={`Find ${colorName(s.hex)} pictures`}
-                aria-label={`Find ${colorName(s.hex)} pictures`}
-                style={{ background: s.hex, flexGrow: Math.max(0.08, s.share) }}
-                onClick={() => onColor(s.hex)}
-              />
-            ))}
-          </div>
-
-          {similar.length > 0 && (
-            <>
-              <h3>Similar pictures</h3>
-              <ul className="similar">
-                {similar.map((p) => (
-                  <li key={p.id} style={{ flexGrow: p.width / p.height }}>
-                    <button type="button" onClick={() => onOpen(p.id)}>
-                      <img src={p.thumb} alt={p.title} />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-
-          {photo.status && (
-            <p>
-              <button type="button" onClick={() => onRemove(photo.id)}>
-                Remove from this browser
-              </button>
-            </p>
-          )}
-        </div>
-      </div>
+        {photo.status && (
+          <p>
+            <button type="button" onClick={() => onRemove(photo.id)}>
+              Remove from this browser
+            </button>
+          </p>
+        )}
+      </Glass>
     </dialog>
   );
 }

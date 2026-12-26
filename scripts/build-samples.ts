@@ -4,7 +4,7 @@
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import sharp from 'sharp';
+import sharp, { type ResizeOptions } from 'sharp';
 import { extractPalette } from '../src/lib/palette.ts';
 import type { Photo } from '../src/lib/photos.ts';
 
@@ -25,14 +25,15 @@ async function build(sample: Sample): Promise<Photo> {
   const { data } = await api.json();
   if (data.share_license_status !== 'CC0') throw new Error(`${sample.id} is not CC0`);
 
-  const original = Buffer.from(await (await fetch(data.images.web.url)).arrayBuffer());
-  const save = (height: number, name: string) =>
+  const original = Buffer.from(await (await fetch(data.images.print.url)).arrayBuffer());
+  const save = (size: ResizeOptions, name: string) =>
     sharp(original)
-      .resize({ height, width: height * 2, fit: 'inside', withoutEnlargement: true })
-      .webp({ quality: 80 })
+      .resize({ ...size, fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 74, effort: 6 })
       .toFile(fileURLToPath(new URL(name, outDir)));
-  const full = await save(900, `${sample.id}.webp`);
-  await save(480, `${sample.id}-small.webp`);
+  // The large one fills the screen behind the glass, so it needs the extra pixels.
+  const full = await save({ width: 1920, height: 1600 }, `${sample.id}.webp`);
+  await save({ width: 960, height: 480 }, `${sample.id}-small.webp`);
 
   const pixels = await sharp(original)
     .resize({ width: 160, height: 160, fit: 'inside' })

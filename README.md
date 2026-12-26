@@ -7,22 +7,23 @@
 
 **Try it: [spectra-gallery.netlify.app](https://spectra-gallery.netlify.app)**. No sign-up needed.
 
-[![The Spectra home page: a search box and a strip of every colour in the collection, above rows of paintings](docs/home.webp)](https://spectra-gallery.netlify.app)
+[![The Spectra home page: a red twilight sky fills the screen behind a glass dock that holds a strip of every colour, a lens and a search box](docs/home.webp)](https://spectra-gallery.netlify.app)
 
-Spectra measures the colours in every image and uses Google Gemini to describe what each one shows. You can slide along a spectrum built from the whole collection, or search in plain words. The demo opens with 24 public-domain artworks, and you can add your own photos without creating an account.
+Spectra measures the colours in every image and uses Google Gemini to describe what each one shows. You can slide a lens along a spectrum built from the whole collection, and the closest picture fills the screen, or search in plain words. The demo opens with 24 public-domain artworks, and you can add your own photos without creating an account.
 
-Opening an image fills the page with its main colour:
+Opening an image lights the page with its own colours:
 
-![An open artwork on a page that matches its main colour, beside its description, tags and palette](docs/picture.webp)
+![A painting of flowers in a page lit by its orange tones, beside a glass panel with its description, tags and palette](docs/picture.webp)
 
 ## Features
 
 - **Colour search:** finds images by how similar their colours look, with the closest first.
 - **Content search:** matches titles, artists, descriptions and tags.
 - **AI descriptions:** Gemini writes a sentence and a set of tags for each photo you add.
+- **Liquid glass interface:** the controls are panes of glass that bend whatever moves behind them.
 - **Similar images:** suggests related images based on shared tags and colours.
 - **Private by default:** photos stay in your browser, and none are sent to the AI without your consent.
-- **Accessible:** works by keyboard, picks readable text for every background colour and respects reduced-motion settings.
+- **Accessible:** works by keyboard, keeps text readable on any picture, and respects reduced-motion, reduced-transparency and contrast settings.
 
 ## Architecture
 
@@ -49,6 +50,10 @@ flowchart LR
 ## Engineering decisions
 
 **Colours are measured, not generated.** Language models give plausible but unreliable hex codes. [`palette.ts`](src/lib/palette.ts) counts pixels instead and compares them in OKLab, a colour space where distance closely matches what people see.
+
+**The glass is physics, not a picture of glass.** [`glass.ts`](src/lib/glass.ts) works out how a rounded rim refracts light and turns that into an SVG displacement map, with no extra libraries. Only Chromium browsers can bend a page this way, so others get frosted glass.
+
+**Any picture can sit behind the text.** [`tone.ts`](src/lib/tone.ts) measures the pixels behind the headline, chooses black or white text, and adds only as much veil as it needs to stay readable.
 
 **The API key never reaches the browser.** All AI requests go through [`describe.ts`](netlify/functions/describe.ts), which validates each request and stores nothing.
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Glass from './Glass.tsx';
 
 interface Props {
   onAdd: (files: File[], withAI: boolean) => void;
@@ -70,24 +71,26 @@ export default function AddPhotos({ onAdd }: Props) {
       {dragging && <div className="drop">Drop photos to add them</div>}
 
       <dialog ref={dialog} className="ask" aria-labelledby="ask-title">
-        <h2 id="ask-title">Describe {count} with AI?</h2>
-        <p>
-          Your photos stay in this browser. To write descriptions, a small copy of each one is sent to
-          Google Gemini. Google may keep it, and people there may look at it, so don’t include
-          anything private.
-        </p>
-        <p>Without AI, you can still search by colour.</p>
-        <div className="ask-actions">
-          <button type="button" className="solid" onClick={() => finish(true)}>
-            Describe with AI
-          </button>
-          <button type="button" onClick={() => finish(false)}>
-            Add without AI
-          </button>
-          <button type="button" onClick={() => dialog.current?.close()}>
-            Cancel
-          </button>
-        </div>
+        <Glass className="ask-pane thick">
+          <h2 id="ask-title">Describe {count} with AI?</h2>
+          <p>
+            Your photos stay in this browser. To write descriptions, a small copy of each one is sent to
+            Google Gemini. Google may keep it, and people there may look at it, so don’t include
+            anything private.
+          </p>
+          <p>Without AI, you can still search by colour.</p>
+          <div className="ask-actions">
+            <button type="button" className="solid" onClick={() => finish(true)}>
+              Describe with AI
+            </button>
+            <button type="button" onClick={() => finish(false)}>
+              Add without AI
+            </button>
+            <button type="button" onClick={() => dialog.current?.close()}>
+              Cancel
+            </button>
+          </div>
+        </Glass>
       </dialog>
     </>
   );
