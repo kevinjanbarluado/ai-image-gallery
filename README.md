@@ -1,42 +1,63 @@
-# AI Image Gallery
+# Spectra
 
-Find a picture by its colour, or by what's in it. Add your own photos and Google Gemini describes them, so you can search those too.
+**An AI image gallery you can search by colour or by content.**
 
-![The gallery, with a strip of every colour in the collection above rows of paintings](docs/home.webp)
+[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 
-Opening a picture fills the page with its main colour:
+**[Live demo](https://spectra-gallery.netlify.app)** (no sign-up needed)
 
-![A painting on a page that matches its main colour, next to its description, tags and palette](docs/picture.webp)
+![The Spectra home page: a search box and a strip of every colour in the collection, above rows of paintings](docs/home.webp)
 
-## What it does
+Spectra measures the colours in every image and uses Google Gemini to describe what each one shows. You can slide along a spectrum built from the whole collection, or search in plain words. The demo opens with 24 public-domain artworks, and you can add your own photos without creating an account.
 
-- **Search by colour.** The strip shows every colour in the collection. Slide along it to see the closest pictures.
-- **Search by content.** Words match titles, artists, descriptions and tags.
-- **Describe your photos.** Gemini writes a sentence and a few tags for each photo you add.
-- **No account needed.** Photos you add stay in your browser.
+Opening an image fills the page with its main colour:
 
-## How it works
+![An open artwork on a page that matches its main colour, beside its description, tags and palette](docs/picture.webp)
+
+## Features
+
+- **Colour search:** finds images by how similar their colours look, with the closest first.
+- **Content search:** matches titles, artists, descriptions and tags.
+- **AI descriptions:** Gemini writes a sentence and a set of tags for each photo you add.
+- **Similar images:** suggests related images based on shared tags and colours.
+- **Private by default:** photos stay in your browser, and none are sent to the AI without your consent.
+- **Accessible:** works by keyboard, picks readable text for every background colour and respects reduced-motion settings.
+
+## Architecture
 
 ```mermaid
 flowchart LR
-  photo[Your photo] --> resize[Resize and read colours]
+  photo[Photo] --> process[Resize and extract palette]
   subgraph Browser
-    resize --> store[(IndexedDB)]
-    store --> search[Search by word or colour]
+    process --> store[(IndexedDB)]
+    store --> search[Colour and text search]
   end
-  resize -->|small JPEG, only if you agree| fn[Netlify Function]
-  fn --> gemini[Gemini]
+  process -->|small JPEG, with consent| fn[Netlify Function]
+  fn --> gemini[Gemini API]
   gemini -->|description and tags| store
 ```
 
-A few decisions worth explaining:
+| Layer | Technology |
+| --- | --- |
+| Interface | React, TypeScript, Vite |
+| Storage | IndexedDB |
+| API | Netlify Functions |
+| AI | Google Gemini, with structured JSON output |
+| Quality | Vitest, ESLint, GitHub Actions |
 
-- **Colours are measured, not guessed.** [`palette.ts`](src/lib/palette.ts) counts pixels and compares them in OKLab, a colour space where distance matches what people see. Asking a language model for hex codes gives plausible but wrong answers.
-- **The API key stays on the server.** The browser only talks to [`describe.ts`](netlify/functions/describe.ts), which checks the file, limits each visitor to 12 requests a minute and stores nothing.
-- **Visitors choose whether to use AI.** On Gemini's free tier, Google may keep photos and have people review them, so the app asks first. Resizing a photo also removes its location data.
-- **Everything works without AI.** With no API key, or if Gemini is down, colour search and the sample gallery still work.
+## Engineering decisions
 
-## Run it
+**Colours are measured, not generated.** Language models give plausible but unreliable hex codes. [`palette.ts`](src/lib/palette.ts) counts pixels instead and compares them in OKLab, a colour space where distance closely matches what people see.
+
+**The API key never reaches the browser.** All AI requests go through [`describe.ts`](netlify/functions/describe.ts), which checks the file type and size, limits each visitor to 12 requests a minute and stores nothing.
+
+**Photos are processed on the device.** Images are resized in the browser before anything is sent. This keeps requests small and strips location data.
+
+**The AI is optional.** If Gemini is unavailable, or a visitor declines, the gallery and colour search still work.
+
+**No database to maintain.** Keeping photos in the browser means there are no accounts to secure and no user data on a server.
+
+## Getting started
 
 You need Node.js 22.18 or newer.
 
@@ -45,29 +66,35 @@ npm install
 npm run dev
 ```
 
-This runs everything except AI descriptions. To include those, copy `.env.example` to `.env`, add a [Gemini API key](https://aistudio.google.com/apikey) and run the site through Netlify's CLI:
+This runs everything except AI descriptions. To include them, copy `.env.example` to `.env`, add a [Gemini API key](https://aistudio.google.com/apikey) and start the app with Netlify's CLI:
 
 ```bash
 npx netlify-cli dev
 ```
 
-| Command | What it does |
+### Environment variables
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | For AI descriptions | Authenticates requests to Gemini |
+| `GEMINI_MODEL` | No | Overrides the default model, `gemini-3.5-flash-lite` |
+| `GEMINI_PAID_TIER` | No | Set to `true` if the key's project has billing enabled |
+
+Google doesn't allow its free tier to serve visitors in the EEA, Switzerland or the UK, so AI descriptions are switched off there unless `GEMINI_PAID_TIER` is `true`.
+
+### Commands
+
+| Command | Purpose |
 | --- | --- |
-| `npm test` | Runs the unit tests |
-| `npm run lint` | Checks the code style |
-| `npm run build` | Checks types and builds the site into `dist` |
-| `npm run samples` | Rebuilds the sample gallery from `scripts/samples.json` |
+| `npm test` | Run the unit tests |
+| `npm run lint` | Check the code with ESLint |
+| `npm run build` | Check types and build for production |
+| `npm run samples` | Rebuild the sample collection |
 
-## Put it online
+## Deployment
 
-1. In Netlify, choose **Add new project**, then **Import an existing project**, and pick this repository. The settings come from `netlify.toml`.
-2. Under **Project configuration → Environment variables**, add `GEMINI_API_KEY`.
-3. Deploy again so it picks up the key.
+The site deploys to Netlify from `main`, using the settings in [`netlify.toml`](netlify.toml). To run your own copy, import the repository into Netlify and add `GEMINI_API_KEY` under **Project configuration → Environment variables**.
 
-Google doesn't allow the free tier to serve visitors in the EEA, Switzerland or the UK, so descriptions are switched off there. If your key has billing enabled, set `GEMINI_PAID_TIER` to `true` to switch them on.
+## Credits
 
-## Built with
-
-React, TypeScript, Vite, Netlify Functions, the Google Gen AI SDK, IndexedDB and Vitest.
-
-The sample pictures are public-domain (CC0) works from the [Cleveland Museum of Art](https://www.clevelandart.org/open-access). Their descriptions were written with Claude and are stored in the repository.
+The sample artworks are in the public domain (CC0) and come from the [Cleveland Museum of Art Open Access collection](https://www.clevelandart.org/open-access). Their descriptions were written with Claude.
