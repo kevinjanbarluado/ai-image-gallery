@@ -63,6 +63,22 @@ describe('POST /api/describe', () => {
     expect((await send(JPEG, 'DE')).status).toBe(200);
   });
 
+  it.each([
+    ['same-origin', 200],
+    ['same-site', 403],
+    ['cross-site', 403],
+  ])('answers %s browser requests with %i', async (site, status) => {
+    reply({ description: 'x', tags: [] });
+    const request = new Request('https://example.com/api/describe', {
+      method: 'POST',
+      body: JPEG,
+      headers: { 'Sec-Fetch-Site': site },
+    });
+    const response = await handler(request, { geo: { country: { code: 'PH' } } } as Context);
+    expect(response.status).toBe(status);
+    expect(generateContent).toHaveBeenCalledTimes(status === 200 ? 1 : 0);
+  });
+
   it('rejects anything that is not a JPEG', async () => {
     expect((await send('<svg></svg>')).status).toBe(400);
     expect(generateContent).not.toHaveBeenCalled();
