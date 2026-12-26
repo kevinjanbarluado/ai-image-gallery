@@ -2,11 +2,12 @@
 
 **An AI image gallery you can search by colour or by content.**
 
+[![Live demo](https://img.shields.io/badge/live_demo-spectra--gallery.netlify.app-1a4549)](https://spectra-gallery.netlify.app)
 [![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 
-**[Live demo](https://spectra-gallery.netlify.app)** (no sign-up needed)
+**Try it: [spectra-gallery.netlify.app](https://spectra-gallery.netlify.app)**. No sign-up needed.
 
-![The Spectra home page: a search box and a strip of every colour in the collection, above rows of paintings](docs/home.webp)
+[![The Spectra home page: a search box and a strip of every colour in the collection, above rows of paintings](docs/home.webp)](https://spectra-gallery.netlify.app)
 
 Spectra measures the colours in every image and uses Google Gemini to describe what each one shows. You can slide along a spectrum built from the whole collection, or search in plain words. The demo opens with 24 public-domain artworks, and you can add your own photos without creating an account.
 
@@ -49,13 +50,25 @@ flowchart LR
 
 **Colours are measured, not generated.** Language models give plausible but unreliable hex codes. [`palette.ts`](src/lib/palette.ts) counts pixels instead and compares them in OKLab, a colour space where distance closely matches what people see.
 
-**The API key never reaches the browser.** All AI requests go through [`describe.ts`](netlify/functions/describe.ts), which checks the file type and size, limits each visitor to 12 requests a minute and stores nothing.
+**The API key never reaches the browser.** All AI requests go through [`describe.ts`](netlify/functions/describe.ts), which validates each request and stores nothing.
 
-**Photos are processed on the device.** Images are resized in the browser before anything is sent. This keeps requests small and strips location data.
+**Photos are processed on the device.** Images are resized in the browser before anything is sent, which keeps requests small and fast.
 
 **The AI is optional.** If Gemini is unavailable, or a visitor declines, the gallery and colour search still work.
 
 **No database to maintain.** Keeping photos in the browser means there are no accounts to secure and no user data on a server.
+
+## Security and privacy
+
+| Risk | Protection |
+| --- | --- |
+| Leaked API key | The key is a secret environment variable, used only on the server |
+| Overuse of the AI quota | Netlify limits each visitor to about 12 requests a minute, and requests from other websites are refused |
+| Harmful uploads | Only JPEG data up to 1.5 MB is accepted, and it is never written to disk |
+| Script injection | A strict Content Security Policy applies, and AI output is always shown as plain text |
+| Exposed personal data | Photos stay in the visitor's browser, location data is removed and AI use needs consent |
+
+On Gemini's free tier, Google may keep submitted photos and have people review them. The app tells visitors this before they send anything.
 
 ## Getting started
 
