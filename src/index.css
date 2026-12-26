@@ -1,10 +1,17 @@
 :root {
-  --gutter: clamp(1rem, 3vw, 2.5rem);
-  --grey: #5f5f5f;
+  --gutter: clamp(0.75rem, 2.5vw, 2.25rem);
   --row: clamp(150px, 19vw, 270px);
+  --dock-gap: max(0.75rem, env(safe-area-inset-bottom));
+  --dock-space: 11.5rem;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   font: 400 1.0625rem/1.5 'Familjen Grotesk Variable', system-ui, sans-serif;
-  color: #000;
-  background: #fff;
+  background: #111;
+  /* No sideways scrolling, and no bouncing past the edges in either direction. */
+  overflow-x: clip;
+  overscroll-behavior: none;
+  scroll-behavior: smooth;
+  /* Keeps focused pictures clear of the dock. */
+  scroll-padding: 1rem 0 var(--dock-space);
 }
 
 *,
@@ -32,17 +39,33 @@ img {
   max-width: 100%;
 }
 
+/* Black or white text, chosen from the picture behind it. The tints are the thinnest that keep
+   text at 4.5:1 or better on any picture. */
+[data-ink='light'] {
+  --ink: #fff;
+  --ink-soft: rgb(255 255 255 / 0.13);
+  --paper: #000;
+  --tint: rgb(0 0 0 / 0.6);
+}
+
+[data-ink='dark'] {
+  --ink: #000;
+  --ink-soft: rgb(0 0 0 / 0.1);
+  --paper: #fff;
+  --tint: rgb(255 255 255 / 0.52);
+}
+
+.app,
+dialog {
+  color: var(--ink);
+}
+
 a {
   color: inherit;
   text-underline-offset: 0.18em;
   text-decoration-thickness: 1px;
 }
 
-a:hover {
-  text-decoration-thickness: 2px;
-}
-
-/* Buttons are underlined text unless they are the one main action. */
 button {
   padding: 0;
   border: 0;
@@ -54,191 +77,347 @@ button {
   cursor: pointer;
 }
 
+a:hover,
 button:hover {
   text-decoration-thickness: 2px;
 }
 
-button.solid {
-  padding: 0.55rem 1.1rem;
-  background: #000;
-  color: #fff;
-  font-weight: 600;
+button.solid,
+.pill,
+.tags button {
+  border-radius: 999px;
   text-decoration: none;
+  transition: scale 0.25s var(--ease);
 }
 
-button.solid:hover {
-  background: #333;
+button.solid:active,
+.pill:active,
+.tags button:active {
+  scale: 0.95;
+}
+
+button.solid {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 :focus-visible {
-  outline: 3px solid #005fcc;
-  outline-offset: 3px;
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 8px var(--paper);
 }
 
 html.viewing {
   overflow: hidden;
 }
 
+/* Glass */
+
+.glass,
+.pill {
+  position: relative;
+  backdrop-filter: blur(16px) saturate(1.6);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.22),
+    inset 1px 1.5px 1px rgb(255 255 255 / 0.65),
+    inset -1px -1.5px 1px rgb(255 255 255 / 0.35),
+    0 1px 2px rgb(0 0 0 / 0.2),
+    0 12px 36px rgb(0 0 0 / 0.28);
+}
+
+.glass.bends {
+  backdrop-filter: var(--bend) blur(3px) saturate(1.5);
+}
+
+.glass.thick.bends {
+  backdrop-filter: var(--bend) blur(14px) saturate(1.5);
+}
+
+/* The tint fades out towards the rim, so the rim stays clear and shows the bending. */
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--tint);
+  filter: blur(9px);
+}
+
+.glass {
+  isolation: isolate;
+}
+
+.glass-filter {
+  position: absolute;
+}
+
+.pill {
+  padding: 0.45rem 1.1rem;
+  background: var(--tint);
+}
+
+/* Backdrop */
+
+.backdrop,
+.backdrop-layer,
+.backdrop img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.backdrop {
+  position: fixed;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.backdrop-layer {
+  animation: appear 0.6s ease-out;
+}
+
+.backdrop img {
+  object-fit: cover;
+}
+
+.backdrop .backdrop-sharp {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.backdrop .backdrop-sharp.ready {
+  opacity: 1;
+}
+
+.backdrop .backdrop-soft {
+  opacity: 0;
+  scale: 1.15;
+  filter: blur(36px) saturate(1.2);
+  transition: opacity 0.6s;
+}
+
+.backdrop.soft .backdrop-soft {
+  opacity: 1;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Page */
 
-.bar {
+.app {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+}
+
+.top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
   padding: 1rem var(--gutter);
 }
 
 .name {
   font-weight: 700;
-  text-decoration: none;
 }
 
-main {
-  padding: clamp(1.25rem, 3vw, 2.5rem) 0 4rem;
+.behind {
+  overflow: hidden;
+  max-width: min(60vw, 24rem);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tall enough to show the picture, short enough that the gallery peeks out from under the dock. */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: end;
+  min-height: calc(100svh - var(--dock-space) - 1.5rem);
+  padding: 6rem var(--gutter) 2rem;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto -9rem 0;
+  z-index: -1;
+  width: min(100%, 85rem);
+  background: var(--paper);
+  opacity: var(--veil);
+  mask:
+    linear-gradient(transparent 5%, #000 38%, #000 calc(100% - 9rem), transparent),
+    linear-gradient(90deg, #000 54%, transparent);
+  mask-composite: intersect;
+  transition: opacity 0.4s;
 }
 
 h1 {
-  padding: 0 var(--gutter);
-  font-size: clamp(2.4rem, 5.4vw, 4.75rem);
+  max-width: 15ch;
+  font-size: clamp(2.6rem, 7.6vw, 7rem);
   font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
   text-wrap: balance;
+  transition: color 0.4s;
 }
 
-@media (min-width: 761px) {
-  h1 {
-    max-width: 24ch;
-  }
+.dock {
+  position: fixed;
+  right: var(--gutter);
+  bottom: var(--dock-gap);
+  left: var(--gutter);
+  z-index: 2;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 1.1rem;
+  border-radius: 2.4rem;
+}
+
+.dock-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.1rem;
 }
 
 .search {
-  display: block;
-  width: calc(100% - 2 * var(--gutter));
-  margin: clamp(1.5rem, 3vw, 2.25rem) var(--gutter) 0;
-  padding: 0.35rem 0;
+  flex: 1 1 17rem;
+  min-width: 0;
+  height: 2.75rem;
+  padding: 0 1.1rem;
   border: 0;
-  border-bottom: 2px solid #000;
-  border-radius: 0;
-  background: none;
+  border-radius: 999px;
+  background: var(--ink-soft);
   color: inherit;
   font: inherit;
-  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
   appearance: none;
+}
+
+/* "Show all" already clears the search, and this one can't be styled to match. */
+.search::-webkit-search-cancel-button {
+  display: none;
 }
 
 .search::placeholder {
-  color: var(--grey);
+  color: inherit;
   opacity: 1;
 }
 
-/* The strip runs edge to edge; the range input on top is invisible apart from its marker. */
+.search:focus-visible {
+  outline-offset: 0;
+  box-shadow: none;
+}
+
+.found {
+  display: flex;
+  gap: 0.75rem;
+  line-height: 1.25;
+}
+
+.found button {
+  white-space: nowrap;
+}
+
+/* The strip of colours and its lens */
+
 .spectrum {
   position: relative;
-  /* The marker overhangs both ends, which would otherwise make the page scroll sideways. */
-  overflow-x: clip;
-  height: clamp(84px, 11vw, 150px);
-  margin-top: 1.5rem;
-}
-
-.spectrum-strip {
-  display: flex;
-  height: 100%;
-}
-
-.spectrum-strip span {
-  flex: 1;
+  container-type: inline-size;
+  height: 3.25rem;
+  border-radius: 1.4rem;
+  background: var(--strip);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
 }
 
 .spectrum input {
-  --marker: 30px;
   position: absolute;
-  inset: 0 calc(var(--marker) / -2);
-  width: calc(100% + var(--marker));
+  inset: 0;
+  width: 100%;
   height: 100%;
   margin: 0;
-  appearance: none;
-  background: none;
-  cursor: ew-resize;
-  touch-action: pan-y;
-}
-
-.spectrum input::-webkit-slider-runnable-track {
-  height: 100%;
-}
-
-.spectrum input::-webkit-slider-thumb {
-  appearance: none;
-  width: var(--marker);
-  height: calc(100% + 16px);
-  margin-top: -8px;
-  border: 4px solid #fff;
-  outline: 2px solid #000;
-  background: currentColor;
   opacity: 0;
+  pointer-events: none;
 }
 
-.spectrum input::-moz-range-track {
-  background: none;
+/* A real magnifier: it holds an enlarged copy of the strip, lined up with the picked colour. */
+.lens {
+  --size: 4.25rem;
+  --zoom: 2.4;
+  position: absolute;
+  top: -0.6rem;
+  bottom: -0.6rem;
+  left: clamp(1.4rem, var(--at) * 100%, 100% - 1.4rem);
+  overflow: hidden;
+  width: var(--size);
+  margin-left: calc(var(--size) / -2);
+  border-radius: 999px;
+  pointer-events: none;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.4);
+  transition:
+    left 0.16s ease-out,
+    scale 0.3s var(--ease);
 }
 
-.spectrum input::-moz-range-thumb {
-  width: var(--marker);
-  height: calc(100% + 16px);
-  border: 4px solid #fff;
-  border-radius: 0;
-  outline: 2px solid #000;
-  background: currentColor;
-  opacity: 0;
+.lens::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--size) / 2 - var(--at) * 100cqw * var(--zoom));
+  width: calc(100cqw * var(--zoom));
+  background: var(--strip);
+  transition: left 0.16s ease-out;
 }
 
-.spectrum input.picked::-webkit-slider-thumb,
-.spectrum input:focus-visible::-webkit-slider-thumb {
-  opacity: 1;
+.lens::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgb(255 255 255 / 0.9);
+  border-radius: inherit;
+  background: linear-gradient(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 34%);
+  box-shadow:
+    inset 0 -10px 12px -8px rgb(255 255 255 / 0.6),
+    inset 0 0 10px rgb(0 0 0 / 0.35);
 }
 
-.spectrum input.picked::-moz-range-thumb,
-.spectrum input:focus-visible::-moz-range-thumb {
-  opacity: 1;
+.spectrum:active .lens {
+  scale: 1.12;
 }
 
-.spectrum input:focus-visible {
-  outline: none;
+.spectrum input:focus-visible + .lens {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
 }
 
-.spectrum input:focus-visible::-webkit-slider-thumb {
-  outline: 4px solid #005fcc;
-}
-
-.spectrum input:focus-visible::-moz-range-thumb {
-  outline: 4px solid #005fcc;
-}
+/* Pictures: rows of equal height that keep every picture's real shape. */
 
 .results {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-  padding: 1.5rem var(--gutter) 1rem;
-}
-
-.notice {
-  margin: 0 var(--gutter) 1.25rem;
-  padding: 0.75rem 1rem;
-  border: 2px solid #000;
-}
-
-.empty {
-  min-height: 40vh;
+  min-height: 60svh;
   padding: 0 var(--gutter);
-  color: var(--grey);
+  scroll-margin-top: 1rem;
 }
 
-/* Rows of equal height that keep every picture's real shape. */
 .grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 0 var(--gutter);
+  gap: 10px;
 }
 
 .grid::after {
@@ -254,68 +433,100 @@ h1 {
 .grid a {
   position: relative;
   display: block;
+  border-radius: 14px;
 }
 
 .grid img {
   width: 100%;
   height: auto;
+  border-radius: inherit;
 }
 
 .badge {
   position: absolute;
-  left: 0;
-  bottom: 0;
-  padding: 0.2rem 0.6rem;
-  background: #fff;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  background: var(--tint);
+  backdrop-filter: blur(12px);
+}
+
+.notice {
+  margin: 0 0.75rem 1.1rem;
+  line-height: 1.3;
 }
 
 footer {
-  padding: 2rem var(--gutter) 3rem;
-  color: var(--grey);
+  padding: 1.5rem var(--gutter) calc(var(--dock-space) + 1rem);
 }
 
-/* One picture, on a page the colour of the picture */
+footer p {
+  width: fit-content;
+  padding: 0.75rem 1.25rem;
+  border-radius: 1.4rem;
+  background: var(--tint);
+}
+
+/* One picture, in a room lit by its own colours */
 
 .view {
-  width: 100vw;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(20rem, 30vw, 27rem);
+  gap: 1rem clamp(1rem, 2.5vw, 2.5rem);
+  width: 100%;
   max-width: none;
   height: 100dvh;
   max-height: none;
   margin: 0;
-  padding: 0 var(--gutter) 2rem;
+  padding: 1rem;
   border: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
   background: var(--ground);
-  color: var(--ink);
 }
 
-.view :focus-visible {
-  outline-color: var(--ink);
+.view-ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+  scale: 1.15;
+  filter: blur(48px) saturate(1.3);
 }
 
 .view-nav {
   display: flex;
   justify-content: space-between;
-  padding: 1rem 0;
+  gap: 0.5rem;
 }
 
 .view-nav span {
   display: flex;
-  gap: 1.25rem;
-}
-
-.view-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(18rem, 1fr);
-  gap: clamp(1.5rem, 4vw, 4rem);
-  align-items: start;
+  gap: 0.5rem;
 }
 
 .view-photo {
+  place-self: center;
   width: auto;
   height: auto;
-  max-height: calc(100dvh - 7rem);
-  justify-self: center;
+  max-height: 100%;
+  border-radius: 6px;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.35);
   view-transition-name: photo;
+}
+
+.view-text {
+  grid-area: 1 / 2 / -1 / 3;
+  align-self: start;
+  max-height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: 2rem 1.75rem;
+  border-radius: 2rem;
 }
 
 .view-text > * + * {
@@ -323,10 +534,10 @@ footer {
 }
 
 .view h2 {
-  font-size: clamp(1.9rem, 3.2vw, 3rem);
+  font-size: clamp(1.9rem, 2.8vw, 2.75rem);
   font-weight: 600;
   line-height: 1.02;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -345,20 +556,26 @@ footer {
 }
 
 .view-description {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   line-height: 1.4;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
+  gap: 0.4rem;
+}
+
+.tags button {
+  padding: 0.25rem 0.85rem;
+  background: var(--ink-soft);
 }
 
 .palette {
   display: flex;
-  height: 3.5rem;
-  border: 2px solid var(--ink);
+  overflow: hidden;
+  height: 3.25rem;
+  border-radius: 1.4rem;
 }
 
 .palette button {
@@ -366,12 +583,13 @@ footer {
 }
 
 .palette button:focus-visible {
-  z-index: 1;
+  outline-offset: -5px;
+  box-shadow: inset 0 0 0 8px var(--paper);
 }
 
 .similar {
   display: flex;
-  gap: 6px;
+  gap: 8px;
 }
 
 .similar li {
@@ -381,33 +599,26 @@ footer {
 .similar button,
 .similar img {
   width: 100%;
-}
-
-@media (max-width: 760px) {
-  .view-body {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .view-photo {
-    max-height: 65dvh;
-  }
-
-  .grid li {
-    max-width: none;
-  }
+  border-radius: 10px;
 }
 
 /* Adding photos */
 
 .ask {
-  max-width: 32rem;
-  padding: 2rem;
+  max-width: min(34rem, 100% - 1.5rem);
+  padding: 0;
   border: 0;
-  color: inherit;
+  overflow: visible;
+  background: none;
 }
 
 .ask::backdrop {
-  background: rgb(0 0 0 / 0.65);
+  background: rgb(0 0 0 / 0.25);
+}
+
+.ask-pane {
+  padding: 2rem;
+  border-radius: 2.2rem;
 }
 
 .ask h2 {
@@ -431,23 +642,127 @@ footer {
 .drop {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 3;
   display: grid;
   place-items: center;
-  background: #fff;
+  background: var(--tint);
+  backdrop-filter: blur(24px);
   font-size: clamp(2rem, 6vw, 4.5rem);
   font-weight: 600;
   letter-spacing: -0.03em;
   pointer-events: none;
 }
 
-/* Opening a picture: it grows into place while its colour fills the page. */
+@media (max-width: 760px) {
+  :root {
+    --dock-space: 13.5rem;
+  }
+
+  .dock {
+    padding: 0.9rem;
+    border-radius: 2.1rem;
+  }
+
+  .dock-row {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .search {
+    flex-basis: 9rem;
+    padding: 0 0.9rem;
+    text-overflow: ellipsis;
+  }
+
+  .hero::before {
+    mask: linear-gradient(transparent 25%, #000 52%, #000 calc(100% - 9rem), transparent);
+  }
+
+  .found {
+    order: 1;
+    flex-basis: 100%;
+    justify-content: space-between;
+    padding: 0 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .grid {
+    gap: 8px;
+  }
+
+  .grid li {
+    max-width: none;
+  }
+
+  .view {
+    display: block;
+  }
+
+  .view-photo {
+    max-height: 62dvh;
+    margin: 1rem auto;
+  }
+
+  .view-text {
+    padding: 1.5rem;
+  }
+}
+
+/* Phones held sideways are too short for a floating dock. */
+@media (max-height: 520px) {
+  :root {
+    --dock-space: 2rem;
+  }
+
+  .hero {
+    min-height: 0;
+    padding: 5rem var(--gutter) 1.5rem;
+  }
+
+  h1 {
+    max-width: none;
+    font-size: 2.6rem;
+  }
+
+  .dock {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    margin: 0 var(--gutter) 1rem;
+  }
+}
+
+/* Opening a picture: it grows into place while its colours fill the room. */
 ::view-transition-group(photo) {
-  animation-duration: 0.38s;
-  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation-duration: 0.42s;
+  animation-timing-function: var(--ease);
 }
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.28s;
+  animation-duration: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  [data-ink] {
+    --tint: var(--paper);
+  }
+
+  .glass,
+  .glass.bends,
+  .glass.thick.bends,
+  .pill {
+    backdrop-filter: none;
+  }
 }

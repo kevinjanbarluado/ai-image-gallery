@@ -51,6 +51,18 @@ export function findPhotos(photos: Photo[], query: string, color: string | null)
     .map(({ photo }) => photo);
 }
 
+/** The photo with the most of a colour in it, so that filling the screen with it fits the pick. */
+export function fullestMatch(photos: Photo[], color: string | null): Photo | undefined {
+  if (!color) return photos[0];
+  const target = hexToLab(color);
+  const amount = (photo: Photo) =>
+    photo.palette.reduce(
+      (sum, s) => (distance(hexToLab(s.hex), target) < MATCH_WITHIN ? sum + s.share : sum),
+      0,
+    );
+  return photos.toSorted((x, y) => amount(y) - amount(x))[0];
+}
+
 /** Every colour in the collection in rainbow order. */
 export function spectrum(photos: Photo[]): Swatch[] {
   return photos
